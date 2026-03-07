@@ -1,0 +1,30 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "useDefineForClassFields": true,
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "skipLibCheck": true,
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "verbatimModuleSyntax": true,
+    "moduleDetection": "force",
+    "noEmit": true,
+    "jsx": "react-jsx",
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "erasableSyntaxOnly": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUncheckedSideEffectImports": true,
+    "baseUrl": ".",
+    "paths": {
+      "@openclaw-dash/ui": ["./packages/ui/src/index.ts"],
+      "@openclaw-dash/ui/*": ["./packages/ui/src/*"],
+      "@openclaw-dash/api-client": ["./packages/api-client/src/index.ts"],
+      "@openclaw-dash/api-client/*": ["./packages/api-client/src/*"],
+      "@openclaw-dash/pages": ["./packages/pages/src/index.ts"],
+      "@openclaw-dash/pages/*": ["./packages/pages/src/*"]
+    }
+  }
+}

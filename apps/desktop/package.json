@@ -1,0 +1,13 @@
+{
+  "name": "@openclaw-dash/desktop",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "start": "electrobun build && electrobun dev",
+    "build:dev": "electrobun build",
+    "dev": "electrobun dev"
+  },
+  "dependencies": {
+    "electrobun": "latest"
+  }
+}

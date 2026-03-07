@@ -1,0 +1,27 @@
+{
+  "name": "openclaw-studio",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "cd server && node api.mjs & cd apps/web && bunx vite --host 0.0.0.0 --port 5180",
+    "dev:web": "cd server && node api.mjs & cd apps/web && bunx vite --host 0.0.0.0 --port 5180",
+    "dev:api": "cd server && node api.mjs",
+    "build": "cd apps/web && bunx vite build",
+    "build:web": "cd apps/web && bunx vite build",
+    "dev:desktop": "cd apps/desktop && bun start",
+    "build:desktop": "cd apps/desktop && electrobun build",
+    "typecheck": "tsc --noEmit -p tsconfig.check.json"
+  },
+  "dependencies": {
+    "node-pty": "^1.1.0",
+    "ws": "^8.19.0"
+  },
+  "devDependencies": {
+    "typescript": "~5.9.3"
+  }
+}

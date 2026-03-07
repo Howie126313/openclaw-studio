@@ -1,0 +1,19 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "typeRoots": [
+      "./apps/web/node_modules/@types",
+      "./node_modules/@types"
+    ],
+    "noUnusedLocals": true,
+    "noUnusedParameters": true
+  },
+  "include": [
+    "env.d.ts",
+    "apps/web/src/**/*",
+    "packages/ui/src/**/*",
+    "packages/api-client/src/**/*",
+    "packages/pages/src/**/*"
+  ],
+  "exclude": ["**/node_modules"]
+}
