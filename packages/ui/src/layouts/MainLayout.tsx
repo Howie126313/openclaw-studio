@@ -157,11 +157,11 @@ export const MainLayout: React.FC = () => {
             WebkitAppRegion: 'drag' as unknown as string,
           }}
         >
-          <span style={{ fontSize: 28 }}>🦞</span>
+          <img src="/favicon-32x32.png" alt="OpenClaw Studio" style={{ width: 28, height: 28, borderRadius: 6 }} />
           {!collapsed && (
             <div>
               <div style={{ fontWeight: 700, fontSize: 16, letterSpacing: '-0.02em', color: 'var(--text-primary)' }}>
-                OpenClaw
+                OpenClaw Studio
               </div>
               <UpdateIndicator />
             </div>

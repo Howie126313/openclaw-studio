@@ -8,6 +8,8 @@ Web & Desktop (macOS / Windows / Linux)
 
 [English](./README.md) | [中文](./README.zh-CN.md)
 
+<img src="./docs/screenshots/dashboard.png" alt="OpenClaw Studio Dashboard" width="800" />
+
 </div>
 
 ---

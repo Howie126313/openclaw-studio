@@ -10,6 +10,15 @@ export default {
     exitOnLastWindowClosed: true,
   },
   build: {
+    mac: {
+      icons: "icon.iconset",
+    },
+    win: {
+      icon: "app-icon.ico",
+    },
+    linux: {
+      icon: "app-icon.png",
+    },
     bun: {
       entrypoint: "src/bun/index.ts",
     },

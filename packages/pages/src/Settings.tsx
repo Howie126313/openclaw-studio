@@ -1113,7 +1113,7 @@ const LangTab: React.FC = () => {
 
   const languages = [
     { value: 'zh-CN', label: '简体中文', flag: '🇨🇳', desc: 'Simplified Chinese' },
-    { value: 'zh-TW', label: '繁體中文', flag: '🇹🇼', desc: 'Traditional Chinese' },
+    { value: 'zh-TW', label: '繁體中文', flag: '🇨🇳', desc: 'Traditional Chinese' },
     { value: 'en', label: 'English', flag: '🇺🇸', desc: 'English (US)' },
   ];
 

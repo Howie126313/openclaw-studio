@@ -70,7 +70,7 @@ export const InstallGuard: React.FC<InstallGuardProps> = ({ children }) => {
         }}
       >
         <div style={{ textAlign: 'center', padding: '24px 12px' }}>
-          <div style={{ fontSize: 56, marginBottom: 16 }}>🦞</div>
+          <img src="/favicon-48x48.png" alt="Openclaw Studio" style={{ width: 56, height: 56, marginBottom: 16, borderRadius: 12 }} />
           <Title level={3} style={{ color: '#e4e4ec', margin: '0 0 8px' }}>
             未检测到 OpenClaw CLI
           </Title>

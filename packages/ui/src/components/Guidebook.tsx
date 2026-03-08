@@ -301,7 +301,7 @@ export const Guidebook: React.FC<GuidebookProps> = ({ open, onClose }) => {
       <div style={{ padding: '28px 24px 16px' }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 4 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <span style={{ fontSize: 24 }}>🦞</span>
+            <img src="/favicon-32x32.png" alt="Openclaw Studio" style={{ width: 24, height: 24, borderRadius: 5 }} />
             <div>
               <Title level={4} style={{ margin: 0, fontSize: 18 }}>{t('guidebook.title')}</Title>
               <Text style={{ color: '#8b8ba3', fontSize: 12 }}>{t('guidebook.subtitle')}</Text>

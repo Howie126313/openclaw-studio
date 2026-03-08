@@ -312,7 +312,7 @@ export const ChatPanel: React.FC<ChatPanelProps> = ({ isDark = true }) => {
         {!activeSession || activeSession.messages.length === 0 ? (
           <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 10, opacity: 0.5 }}>
             <RobotOutlined style={{ fontSize: 36, color: '#0070f3' }} />
-            <div style={{ fontSize: 14, color: textSecondary }}>向 OpenClaw 发送指令</div>
+            <div style={{ fontSize: 14, color: textSecondary }}>向 Openclaw Studio 发送指令</div>
           </div>
         ) : activeSession.messages.map(msg => (
           <div key={msg.id} style={{ display: 'flex', gap: 10, flexDirection: msg.role === 'user' ? 'row-reverse' : 'row' }}>
