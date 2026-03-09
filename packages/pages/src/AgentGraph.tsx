@@ -19,7 +19,7 @@ import {
   FileTextOutlined,
   CloudOutlined,
 } from '@ant-design/icons';
-import { GlassCard } from '@openclaw-dash/ui';
+import { GlassCard } from '@openclaw-dash/ui/components/GlassCard';
 import { getAgents } from '@openclaw-dash/api-client';
 import type { AgentInfo } from '@openclaw-dash/api-client';
 
@@ -55,8 +55,8 @@ const AgentNode: React.FC<{ data: AgentNodeData }> = ({ data }) => {
     <div
       style={{
         background: 'rgba(22, 22, 35, 0.8)',
-        backdropFilter: 'blur(16px)',
-        WebkitBackdropFilter: 'blur(16px)',
+        backdropFilter: 'blur(var(--blur))',
+        WebkitBackdropFilter: 'blur(var(--blur))',
         border: `1px solid ${data.status === 'active' ? 'rgba(0, 200, 83, 0.4)' : 'rgba(255, 255, 255, 0.08)'}`,
         borderRadius: 16,
         padding: '16px 20px',

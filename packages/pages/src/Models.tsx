@@ -2,10 +2,12 @@ import React, { useState } from 'react';
 import { Typography, Row, Col, Tag, Table, Space, Button, Popconfirm, message } from 'antd';
 import {
   CloudServerOutlined, CheckCircleOutlined, StarOutlined,
-  ApiOutlined, PlusOutlined, EditOutlined, DeleteOutlined,
+  PlusOutlined, EditOutlined, DeleteOutlined,
 } from '@ant-design/icons';
-import { GlassCard, ModelFormModal, usePolling } from '@openclaw-dash/ui';
-import type { ModelFormData } from '@openclaw-dash/ui';
+import { GlassCard } from '@openclaw-dash/ui/components/GlassCard';
+import { ModelFormModal } from '@openclaw-dash/ui/components/ModelFormModal';
+import type { ModelFormData } from '@openclaw-dash/ui/components/ModelFormModal';
+import { usePolling } from '@openclaw-dash/ui/hooks/usePolling';
 import { getModels, deleteCustomModel } from '@openclaw-dash/api-client';
 import type { ModelInfo } from '@openclaw-dash/api-client';
 

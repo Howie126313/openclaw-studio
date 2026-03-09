@@ -8,7 +8,9 @@ import {
   CloseOutlined,
   ProjectOutlined,
 } from '@ant-design/icons';
-import { GlassCard, PageSkeleton, usePolling } from '@openclaw-dash/ui';
+import { GlassCard } from '@openclaw-dash/ui/components/GlassCard';
+import { PageSkeleton } from '@openclaw-dash/ui/components/PageSkeleton';
+import { usePolling } from '@openclaw-dash/ui/hooks/usePolling';
 
 const { Title, Text } = Typography;
 

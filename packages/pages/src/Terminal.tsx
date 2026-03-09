@@ -10,7 +10,7 @@ import {
 import { Terminal as XTerm } from '@xterm/xterm';
 import { FitAddon } from '@xterm/addon-fit';
 import '@xterm/xterm/css/xterm.css';
-import { GlassCard } from '@openclaw-dash/ui';
+import { GlassCard } from '@openclaw-dash/ui/components/GlassCard';
 
 const { Title, Text } = Typography;
 
@@ -33,6 +33,11 @@ export const Terminal: React.FC = () => {
   const [isConnecting, setIsConnecting] = useState(false);
   const sessionCounter = useRef(1);
   const containerRef = useRef<HTMLDivElement>(null);
+  const sessionsRef = useRef<TerminalSession[]>([]);
+
+  useEffect(() => {
+    sessionsRef.current = sessions;
+  }, [sessions]);
 
   // Create a new terminal session
   const createSession = () => {
@@ -180,7 +185,7 @@ export const Terminal: React.FC = () => {
 
     return () => {
       // Cleanup all sessions on unmount
-      sessions.forEach((session) => {
+      sessionsRef.current.forEach((session) => {
         session.ws.close();
         session.terminal.dispose();
       });

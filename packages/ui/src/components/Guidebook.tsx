@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Drawer, Typography, Tag, Collapse, Spin, Divider, Button, Input, message } from 'antd';
+import { Drawer, Typography, Tag, Collapse, Spin, Button } from 'antd';
 import {
   CheckCircleOutlined,
   WarningOutlined,
@@ -11,10 +11,11 @@ import {
   SettingOutlined,
   BookOutlined,
   ReloadOutlined,
-  CopyOutlined,
 } from '@ant-design/icons';
+import { getDashboardInit, getDoctor } from '@openclaw-dash/api-client';
+import type { DashboardInitData, DoctorData } from '@openclaw-dash/api-client';
 
-const { Title, Text, Paragraph } = Typography;
+const { Title, Text } = Typography;
 
 interface GuidebookProps {
   open: boolean;
@@ -22,23 +23,11 @@ interface GuidebookProps {
 }
 
 interface StatusData {
-  health: any;
-  agents: any[];
-  models: any;
-  system: any;
-  doctor: any;
-}
-
-const API_BASE = (typeof import.meta !== 'undefined' && import.meta.env?.VITE_API_URL) || '';
-
-async function fetchJSON<T>(path: string): Promise<T | null> {
-  try {
-    const res = await fetch(`${API_BASE}${path}`);
-    if (!res.ok) return null;
-    return res.json();
-  } catch {
-    return null;
-  }
+  health: DashboardInitData['health'];
+  agents: DashboardInitData['agents'];
+  models: DashboardInitData['models'];
+  system: DashboardInitData['metrics'];
+  doctor: DoctorData | null;
 }
 
 const StatusDot: React.FC<{ ok: boolean }> = ({ ok }) => (
@@ -75,15 +64,23 @@ export const Guidebook: React.FC<GuidebookProps> = ({ open, onClose }) => {
 
   const fetchStatus = async () => {
     setLoading(true);
-    const [health, agents, models, system, doctor] = await Promise.all([
-      fetchJSON<any>('/api/health'),
-      fetchJSON<any[]>('/api/agents'),
-      fetchJSON<any>('/api/models'),
-      fetchJSON<any>('/api/system'),
-      fetchJSON<any>('/api/doctor'),
-    ]);
-    setStatus({ health, agents: agents || [], models, system, doctor });
-    setLoading(false);
+    try {
+      const [dashboardInit, doctor] = await Promise.all([
+        getDashboardInit(),
+        getDoctor().catch(() => null),
+      ]);
+      setStatus({
+        health: dashboardInit.health,
+        agents: dashboardInit.agents,
+        models: dashboardInit.models,
+        system: dashboardInit.metrics,
+        doctor,
+      });
+    } catch {
+      setStatus(null);
+    } finally {
+      setLoading(false);
+    }
   };
 
   useEffect(() => {

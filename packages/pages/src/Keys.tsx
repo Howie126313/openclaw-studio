@@ -8,7 +8,8 @@ import {
   PlusOutlined, DeleteOutlined, EditOutlined, SafetyOutlined,
   CloudOutlined, SearchOutlined, ToolOutlined
 } from '@ant-design/icons';
-import { GlassCard, usePolling } from '@openclaw-dash/ui';
+import { GlassCard } from '@openclaw-dash/ui/components/GlassCard';
+import { usePolling } from '@openclaw-dash/ui/hooks/usePolling';
 import { getKeys, updateKey, type KeyEntry } from '@openclaw-dash/api-client';
 
 const { Title, Text } = Typography;
@@ -344,7 +345,7 @@ export const Keys: React.FC = () => {
         confirmLoading={submitLoading}
         okText="添加"
         cancelText="取消"
-        style={{ background: 'rgba(22,22,35,0.95)', backdropFilter: 'blur(24px)' }}
+        style={{ background: 'rgba(22,22,35,0.95)', backdropFilter: 'blur(var(--blur))' }}
       >
         <Form form={addForm} layout="vertical" style={{ marginTop: 16 }}>
           <Form.Item
@@ -411,7 +412,7 @@ export const Keys: React.FC = () => {
         confirmLoading={submitLoading}
         okText="保存"
         cancelText="取消"
-        style={{ background: 'rgba(22,22,35,0.95)', backdropFilter: 'blur(24px)' }}
+        style={{ background: 'rgba(22,22,35,0.95)', backdropFilter: 'blur(var(--blur))' }}
       >
         <Form form={editForm} layout="vertical" style={{ marginTop: 16 }}>
           <Form.Item label="提供商">

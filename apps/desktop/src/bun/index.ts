@@ -5,6 +5,7 @@ import { existsSync } from "fs";
 const APP_PORT = 15180;
 const API_PORT = 5181;
 const API_ORIGIN = `http://127.0.0.1:${API_PORT}`;
+const BOOT_STARTED_AT = Date.now();
 
 // Resolve the web dist directory (postBuild copies it next to bun/)
 const bundledDistDir = resolve(import.meta.dir, "..", "web-dist");
@@ -45,9 +46,19 @@ console.log("[Desktop] Dist dir:", distDir);
 console.log("[Desktop] Server script:", serverScript);
 
 // --- Start API Server ---
+async function fetchWithTimeout(url: string, timeoutMs = 400) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    return await fetch(url, { signal: controller.signal });
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 async function isAPIRunning(): Promise<boolean> {
   try {
-    const res = await fetch(`${API_ORIGIN}/api/health`);
+    const res = await fetchWithTimeout(`${API_ORIGIN}/api/health`, 350);
     return res.ok;
   } catch {
     return false;
@@ -72,9 +83,9 @@ if (apiAlreadyRunning) {
 async function waitForAPI(maxRetries = 20, intervalMs = 500): Promise<boolean> {
   for (let i = 0; i < maxRetries; i++) {
     try {
-      const res = await fetch(`${API_ORIGIN}/api/health`);
+      const res = await fetchWithTimeout(`${API_ORIGIN}/api/health`, 1000);
       if (res.ok) {
-        console.log("[Desktop] API server ready");
+        console.log(`[Desktop] API server ready in ${Date.now() - BOOT_STARTED_AT}ms`);
         return true;
       }
     } catch {
@@ -186,10 +197,7 @@ const server = Bun.serve({
   },
 });
 
-console.log(`[Desktop] Static server listening on http://127.0.0.1:${server.port}`);
-
-// --- Wait for API, then open window ---
-await waitForAPI();
+console.log(`[Desktop] Static server listening on http://127.0.0.1:${server.port} after ${Date.now() - BOOT_STARTED_AT}ms`);
 
 // --- Application Menu ---
 ApplicationMenu.setApplicationMenu([
@@ -224,6 +232,12 @@ const win = new BrowserWindow({
     y: 100,
   },
   ...(isMac ? { titleBarStyle: "hiddenInset" } : {}),
+});
+
+console.log(`[Desktop] Browser window created in ${Date.now() - BOOT_STARTED_AT}ms`);
+
+waitForAPI().catch(() => {
+  console.warn("[Desktop] API readiness check failed in background");
 });
 
 // Cleanup on window close

@@ -17,6 +17,10 @@
   --radius-sm: 12px;
 }
 
+:root[data-openclaw-desktop='true'] {
+  --blur: 16px;
+}
+
 * {
   margin: 0;
   padding: 0;

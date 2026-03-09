@@ -137,12 +137,14 @@ export const UpdateIndicator: React.FC<UpdateIndicatorProps> = ({ currentVersion
         destroyOnClose
         maskClosable={phase !== 'updating'}
         closable={phase !== 'updating'}
+        style={{
+          background: '#0e0e18',
+          border: '1px solid rgba(255,255,255,0.08)',
+          borderRadius: 20,
+          overflow: 'hidden',
+        }}
         styles={{
-          content: {
-            background: '#0e0e18',
-            border: '1px solid rgba(255,255,255,0.08)',
-            borderRadius: 20,
-          },
+          body: { background: '#0e0e18' },
           header: { display: 'none' },
         }}
       >

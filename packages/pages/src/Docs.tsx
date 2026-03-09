@@ -10,7 +10,7 @@ import {
 } from '@ant-design/icons';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
-import { GlassCard } from '@openclaw-dash/ui';
+import { GlassCard } from '@openclaw-dash/ui/components/GlassCard';
 
 const { Title, Text } = Typography;
 const { DirectoryTree } = Tree;

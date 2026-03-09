@@ -86,8 +86,14 @@ export const ModelFormModal: React.FC<ModelFormModalProps> = ({ open, onClose, o
       cancelText="取消"
       width={520}
       destroyOnClose
+      style={{
+        background: '#12122a',
+        border: '1px solid rgba(255,255,255,0.08)',
+        borderRadius: 16,
+        overflow: 'hidden',
+      }}
       styles={{
-        content: { background: '#12122a', border: '1px solid rgba(255,255,255,0.08)', borderRadius: 16 },
+        body: { background: '#12122a' },
         header: { background: 'transparent', borderBottom: '1px solid rgba(255,255,255,0.06)' },
       }}
     >

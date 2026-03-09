@@ -4,7 +4,8 @@ import {
   RocketOutlined, StopOutlined, ReloadOutlined,
   ThunderboltOutlined, ClockCircleOutlined,
 } from '@ant-design/icons';
-import { GlassCard, usePolling } from '@openclaw-dash/ui';
+import { GlassCard } from '@openclaw-dash/ui/components/GlassCard';
+import { usePolling } from '@openclaw-dash/ui/hooks/usePolling';
 import { getSubagents, spawnSubagent, killSubagent, getAgents } from '@openclaw-dash/api-client';
 
 const { Title, Text } = Typography;

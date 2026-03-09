@@ -4,7 +4,9 @@ import {
   RobotOutlined, SettingOutlined, ReloadOutlined,
   ClockCircleOutlined,
 } from '@ant-design/icons';
-import { GlassCard, PageSkeleton, usePolling } from '@openclaw-dash/ui';
+import { GlassCard } from '@openclaw-dash/ui/components/GlassCard';
+import { PageSkeleton } from '@openclaw-dash/ui/components/PageSkeleton';
+import { usePolling } from '@openclaw-dash/ui/hooks/usePolling';
 import { getAgents, getHealth } from '@openclaw-dash/api-client';
 import type { AgentInfo, HealthData } from '@openclaw-dash/api-client';
 

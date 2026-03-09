@@ -76,7 +76,7 @@ const getTypeLabelKey = (type: string): string => {
 export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose }) => {
   const navigate = useNavigate();
   const { t } = useTranslation();
-  const { data } = usePolling(getSearchItems, 60000);
+  const { data } = usePolling(getSearchItems, 60000, [], { enabled: open });
   const [search, setSearch] = useState('');
 
   const items = data?.items || [];

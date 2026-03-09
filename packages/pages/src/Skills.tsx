@@ -4,7 +4,7 @@ import {
   AppstoreOutlined, CheckCircleOutlined, CloseCircleOutlined,
   SearchOutlined,
 } from '@ant-design/icons';
-import { GlassCard } from '@openclaw-dash/ui';
+import { GlassCard } from '@openclaw-dash/ui/components/GlassCard';
 
 const { Title, Text } = Typography;
 const { Search } = Input;

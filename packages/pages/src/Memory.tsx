@@ -5,7 +5,8 @@ import {
   SaveOutlined, FolderOpenOutlined, EditOutlined,
 } from '@ant-design/icons';
 import Editor from '@monaco-editor/react';
-import { GlassCard, usePolling } from '@openclaw-dash/ui';
+import { GlassCard } from '@openclaw-dash/ui/components/GlassCard';
+import { usePolling } from '@openclaw-dash/ui/hooks/usePolling';
 import { getMemoryFiles, readMemoryFile, writeMemoryFile, searchMemory } from '@openclaw-dash/api-client';
 import type { MemoryFile } from '@openclaw-dash/api-client';
 

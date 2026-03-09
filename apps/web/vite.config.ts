@@ -14,6 +14,20 @@ export default defineConfig({
       { find: '@openclaw-dash/pages', replacement: path.resolve(__dirname, '../../packages/pages/src/index.ts') },
     ],
   },
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (!id.includes('node_modules')) return;
+          if (id.includes('@monaco-editor') || id.includes('monaco-editor')) return 'monaco-vendor';
+          if (id.includes('@xterm')) return 'terminal-vendor';
+          if (id.includes('@xyflow')) return 'graph-vendor';
+          if (id.includes('react-markdown') || id.includes('remark-gfm') || id.includes('mdast') || id.includes('micromark')) return 'markdown-vendor';
+          if (id.includes('recharts') || id.includes('d3-')) return 'charts-vendor';
+        },
+      },
+    },
+  },
   server: {
     port: 5180,
     proxy: {

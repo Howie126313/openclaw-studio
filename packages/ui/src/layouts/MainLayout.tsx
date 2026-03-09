@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { Suspense, lazy, useState, useEffect } from 'react';
 import { Layout, Menu, Typography, Button, Dropdown } from 'antd';
 import {
   DashboardOutlined,
@@ -29,8 +29,6 @@ import {
 } from '@ant-design/icons';
 import { useNavigate, useLocation, Outlet } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { CommandPalette } from '../components/CommandPalette';
-import { Guidebook } from '../components/Guidebook';
 import { InstallGuard } from '../components/InstallGuard';
 import { useTheme } from '../theme/ThemeProvider';
 import type { ThemeMode } from '../theme/ThemeProvider';
@@ -78,6 +76,10 @@ const menuKeyToLabelKey: Record<string, string> = {
   '/diagnostics': 'menu.diagnostics',
   '/settings': 'menu.settings',
 };
+
+const CommandPalette = lazy(() => import('../components/CommandPalette').then((module) => ({ default: module.CommandPalette })));
+const Guidebook = lazy(() => import('../components/Guidebook').then((module) => ({ default: module.Guidebook })));
+const dragRegionStyle = { WebkitAppRegion: 'drag' } as React.CSSProperties & { WebkitAppRegion: string };
 
 export const MainLayout: React.FC = () => {
   const [collapsed, setCollapsed] = useState(false);
@@ -134,8 +136,8 @@ export const MainLayout: React.FC = () => {
         collapsedWidth={72}
         style={{
           background: isDark ? 'rgba(14, 14, 24, 0.9)' : 'rgba(255, 255, 255, 0.85)',
-          backdropFilter: 'blur(24px)',
-          WebkitBackdropFilter: 'blur(24px)',
+          backdropFilter: 'blur(var(--blur))',
+          WebkitBackdropFilter: 'blur(var(--blur))',
           borderRight: `1px solid ${isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)'}`,
           position: 'fixed',
           height: '100vh',
@@ -154,7 +156,7 @@ export const MainLayout: React.FC = () => {
             gap: 12,
             borderBottom: `1px solid ${isDark ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.04)'}`,
             justifyContent: collapsed ? 'center' : 'flex-start',
-            WebkitAppRegion: 'drag' as unknown as string,
+            ...dragRegionStyle,
           }}
         >
           <img src="/favicon-32x32.png" alt="OpenClaw Studio" style={{ width: 28, height: 28, borderRadius: 6 }} />
@@ -208,8 +210,8 @@ export const MainLayout: React.FC = () => {
         <Header
           style={{
             background: isDark ? 'rgba(14, 14, 24, 0.7)' : 'rgba(255, 255, 255, 0.7)',
-            backdropFilter: 'blur(24px)',
-            WebkitBackdropFilter: 'blur(24px)',
+            backdropFilter: 'blur(var(--blur))',
+            WebkitBackdropFilter: 'blur(var(--blur))',
             borderBottom: `1px solid ${isDark ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.06)'}`,
             padding: '0 36px',
             display: 'flex',
@@ -349,8 +351,10 @@ export const MainLayout: React.FC = () => {
         </Content>
       </Layout>
 
-      <CommandPalette open={cmdkOpen} onClose={() => setCmdkOpen(false)} />
-      <Guidebook open={guidebookOpen} onClose={() => setGuidebookOpen(false)} />
+      <Suspense fallback={null}>
+        {cmdkOpen ? <CommandPalette open={cmdkOpen} onClose={() => setCmdkOpen(false)} /> : null}
+        {guidebookOpen ? <Guidebook open={guidebookOpen} onClose={() => setGuidebookOpen(false)} /> : null}
+      </Suspense>
     </Layout>
     </InstallGuard>
   );

@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Input, Button, Select, Typography, Spin, Avatar } from 'antd';
 import { SendOutlined, RobotOutlined, UserOutlined } from '@ant-design/icons';
-import { GlassCard } from '@openclaw-dash/ui';
+import { GlassCard } from '@openclaw-dash/ui/components/GlassCard';
 import { GATEWAY_URL } from '@openclaw-dash/api-client';
 
 const { Text } = Typography;
@@ -186,7 +186,7 @@ export const Chat: React.FC = () => {
           disabled={loading}
           style={{
             background: 'rgba(22, 22, 35, 0.6)',
-            backdropFilter: 'blur(24px)',
+            backdropFilter: 'blur(var(--blur))',
             border: '1px solid rgba(255,255,255,0.08)',
             borderRadius: 14,
           }}

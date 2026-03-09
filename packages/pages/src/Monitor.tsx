@@ -4,7 +4,10 @@ import {
   AreaChart, Area, XAxis, YAxis, CartesianGrid,
   ResponsiveContainer, Tooltip,
 } from 'recharts';
-import { GlassCard, MetricGauge, PageSkeleton, usePolling } from '@openclaw-dash/ui';
+import { GlassCard } from '@openclaw-dash/ui/components/GlassCard';
+import { MetricGauge } from '@openclaw-dash/ui/components/MetricGauge';
+import { PageSkeleton } from '@openclaw-dash/ui/components/PageSkeleton';
+import { usePolling } from '@openclaw-dash/ui/hooks/usePolling';
 import { getSystemMetrics, getProcesses } from '@openclaw-dash/api-client';
 import type { ProcessInfo } from '@openclaw-dash/api-client';
 
