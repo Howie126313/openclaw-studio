@@ -9,7 +9,9 @@ import {
   ReloadOutlined,
   ExclamationCircleOutlined,
 } from '@ant-design/icons';
-import { GlassCard, usePolling, useTheme } from '@openclaw-dash/ui';
+import { GlassCard } from '@openclaw-dash/ui/components/GlassCard';
+import { usePolling } from '@openclaw-dash/ui/hooks/usePolling';
+import { useTheme } from '@openclaw-dash/ui/theme/ThemeProvider';
 import { getPermissions, openSystemSettings, revokePermission } from '@openclaw-dash/api-client';
 import type { PermissionInfo } from '@openclaw-dash/api-client';
 

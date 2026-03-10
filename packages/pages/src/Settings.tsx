@@ -2,7 +2,7 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   Tabs, Form, Input, Switch, Select, InputNumber, Button, message,
-  Typography, Space, Tag, Table, Modal, Popconfirm, Spin, Empty, Tooltip, Divider, Radio,
+  Typography, Space, Tag, Table, Modal, Popconfirm, Spin, Empty, Divider,
 } from 'antd';
 import {
   SaveOutlined, PlusOutlined, EditOutlined, DeleteOutlined,
@@ -12,23 +12,17 @@ import {
   UserOutlined, BulbOutlined, CloudUploadOutlined,
   LinkOutlined, GlobalOutlined,
 } from '@ant-design/icons';
-import { GlassCard, PageSkeleton } from '@openclaw-dash/ui';
+import { GlassCard } from '@openclaw-dash/ui/components/GlassCard';
+import { PageSkeleton } from '@openclaw-dash/ui/components/PageSkeleton';
 import {
-  getConfig, saveConfig, writeFullConfig,
+  getConfig, writeFullConfig,
   getUpdateStatus, performUpdate,
 } from '@openclaw-dash/api-client';
+import type { UpdateStatusData } from '@openclaw-dash/api-client';
 
 const { Title, Text } = Typography;
-const { TabPane } = Tabs;
 
 type AnyConfig = Record<string, unknown>;
-
-function getNestedValue(obj: AnyConfig, path: string): unknown {
-  return path.split('.').reduce((cur: unknown, key) => {
-    if (cur && typeof cur === 'object') return (cur as AnyConfig)[key];
-    return undefined;
-  }, obj);
-}
 
 function setNestedValue(obj: AnyConfig, path: string, value: unknown): AnyConfig {
   const clone = JSON.parse(JSON.stringify(obj));
@@ -425,11 +419,14 @@ const AgentsTab: React.FC<{ config: AnyConfig; onSave: (path: string, value: unk
               title: '操作', width: 100, render: (_: unknown, record: AnyConfig) => (
                 <Space>
                   <Button type="text" size="small" icon={<EditOutlined />} onClick={() => {
+                    const toolConfig = (!Array.isArray(record.tools) && record.tools && typeof record.tools === 'object')
+                      ? record.tools as { allow?: string[] }
+                      : null;
                     setEditAgent(record);
                     agentForm.setFieldsValue({
                       ...record,
                       tools: Array.isArray(record.tools) ? (record.tools as string[]).join(', ')
-                        : (record.tools?.allow ? (record.tools.allow as string[]).join(', ') : ''),
+                        : (toolConfig?.allow ? toolConfig.allow.join(', ') : ''),
                     });
                   }} />
                   <Popconfirm title="确定删除?" onConfirm={() => handleAgentDelete(record.id as string)}>
@@ -571,7 +568,6 @@ const ChannelsTab: React.FC<{ config: AnyConfig; onSave: (path: string, value: u
 
 // ─── Bindings Tab ───
 const BindingsTab: React.FC<{ config: AnyConfig; onSave: (path: string, value: unknown) => Promise<void> }> = ({ config, onSave }) => {
-  const [saving, setSaving] = useState(false);
   const [editBinding, setEditBinding] = useState<AnyConfig | null>(null);
   const [bindingForm] = Form.useForm();
 
@@ -892,7 +888,6 @@ const ACPTab: React.FC<{ config: AnyConfig; onSave: (path: string, value: unknow
 
 // ─── Auth Tab ───
 const AuthTab: React.FC<{ config: AnyConfig; onSave: (path: string, value: unknown) => Promise<void> }> = ({ config, onSave }) => {
-  const [saving, setSaving] = useState(false);
   const auth = (config.auth || {}) as AnyConfig;
   const profiles: AnyConfig[] = Array.isArray(auth.profiles) ? (auth.profiles as AnyConfig[]) : [];
   const [editProfile, setEditProfile] = useState<AnyConfig | null>(null);
@@ -936,7 +931,11 @@ const AuthTab: React.FC<{ config: AnyConfig; onSave: (path: string, value: unkno
             <div key={i} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '10px 14px', background: 'rgba(255,255,255,0.03)', borderRadius: 8 }}>
               <div>
                 <Text strong style={{ color: 'var(--text-primary)' }}>{p.name as string}</Text>
-                {p.endpoint && <Text style={{ color: 'var(--text-secondary)', marginLeft: 12, fontSize: 12 }}>{p.endpoint as string}</Text>}
+                {typeof p.endpoint === 'string' && p.endpoint && (
+                  <Text style={{ color: 'var(--text-secondary)', marginLeft: 12, fontSize: 12 }}>
+                    {p.endpoint}
+                  </Text>
+                )}
               </div>
               <Space>
                 <Input.Password value={String(p.token ?? '')} readOnly style={{ width: 200 }} />
@@ -1034,7 +1033,7 @@ const SkillsTab: React.FC<{ config: AnyConfig; onSave: (path: string, value: unk
 
 // ─── Update Tab ───
 const UpdateTab: React.FC = () => {
-  const [status, setStatus] = useState<AnyConfig | null>(null);
+  const [status, setStatus] = useState<UpdateStatusData | null>(null);
   const [loading, setLoading] = useState(true);
   const [updating, setUpdating] = useState(false);
 
@@ -1065,12 +1064,12 @@ const UpdateTab: React.FC = () => {
 
   if (loading) return <GlassCard style={cardStyle}><Spin /></GlassCard>;
 
-  const availability = (status?.availability || {}) as AnyConfig;
-  const updateInfo = (status?.update || {}) as AnyConfig;
-  const currentVersion = (status?.currentVersion ?? updateInfo?.registry?.currentVersion ?? '—') as string;
-  const latestVersion = (availability?.latestVersion ?? updateInfo?.registry?.latestVersion ?? '未知') as string;
+  const availability = status?.availability;
+  const updateInfo = status?.update;
+  const currentVersion = status?.currentVersion ?? updateInfo?.registry?.currentVersion ?? '—';
+  const latestVersion = availability?.latestVersion ?? updateInfo?.registry?.latestVersion ?? '未知';
   const channelObj = status?.channel;
-  const channelLabel = (typeof channelObj === 'string' ? channelObj : channelObj?.label ?? channelObj?.value ?? 'stable') as string;
+  const channelLabel = typeof channelObj === 'string' ? channelObj : channelObj?.label ?? channelObj?.value ?? 'stable';
   const available = !!(availability?.available ?? availability?.hasRegistryUpdate);
 
   return (

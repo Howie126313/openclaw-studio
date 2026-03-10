@@ -5,7 +5,8 @@ import {
   CheckCircleOutlined, WarningOutlined,
   PlusOutlined, DeleteOutlined,
 } from '@ant-design/icons';
-import { GlassCard, usePolling } from '@openclaw-dash/ui';
+import { GlassCard } from '@openclaw-dash/ui/components/GlassCard';
+import { usePolling } from '@openclaw-dash/ui/hooks/usePolling';
 import { getCronJobs, cronRun, cronToggle, cronDelete, cronAdd, getAgents } from '@openclaw-dash/api-client';
 
 const { Text } = Typography;
@@ -178,7 +179,7 @@ export const CronJobs: React.FC = () => {
         confirmLoading={addLoading}
         okText="创建"
         cancelText="取消"
-        style={{ background: 'rgba(22,22,35,0.95)', backdropFilter: 'blur(24px)' }}
+        style={{ background: 'rgba(22,22,35,0.95)', backdropFilter: 'blur(var(--blur))' }}
       >
         <Form form={form} layout="vertical" style={{ marginTop: 16 }}>
           <Form.Item name="name" label="任务名称" rules={[{ required: true, message: '请输入任务名称' }]}>

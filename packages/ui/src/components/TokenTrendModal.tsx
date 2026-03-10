@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Modal, Typography, Spin, Tag, Select } from 'antd';
+import { Modal, Typography, Spin, Select } from 'antd';
 import { BarChartOutlined, FireOutlined, CalendarOutlined } from '@ant-design/icons';
 import {
   AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend,
@@ -76,8 +76,14 @@ export const TokenTrendModal: React.FC<TokenTrendModalProps> = ({ open, onClose,
       width={680}
       centered
       title={null}
+      style={{
+        background: '#0e0e18',
+        border: '1px solid rgba(255,255,255,0.08)',
+        borderRadius: 20,
+        overflow: 'hidden',
+      }}
       styles={{
-        content: { background: '#0e0e18', border: '1px solid rgba(255,255,255,0.08)', borderRadius: 20 },
+        body: { background: '#0e0e18' },
         header: { display: 'none' },
       }}
     >

@@ -19,7 +19,8 @@
     "react-i18next": "^16.0.0"
   },
   "dependencies": {
-    "@openclaw-dash/api-client": "*"
+    "@openclaw-dash/api-client": "*",
+    "@tanstack/react-query": "^5.76.1"
   },
   "devDependencies": {
     "@types/react": "^19.2.7",

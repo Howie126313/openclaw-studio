@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Modal, Button, Typography, Spin, Tag } from 'antd';
+import { Modal, Button, Typography, Spin } from 'antd';
 import {
   DownloadOutlined,
   CheckCircleOutlined,
@@ -64,8 +64,14 @@ export const InstallGuard: React.FC<InstallGuardProps> = ({ children }) => {
         footer={null}
         width={520}
         centered
+        style={{
+          background: '#0e0e18',
+          border: '1px solid rgba(255,255,255,0.08)',
+          borderRadius: 20,
+          overflow: 'hidden',
+        }}
         styles={{
-          content: { background: '#0e0e18', border: '1px solid rgba(255,255,255,0.08)', borderRadius: 20 },
+          body: { background: '#0e0e18' },
           mask: { backdropFilter: 'blur(8px)', background: 'rgba(0,0,0,0.7)' },
         }}
       >

@@ -1,9 +1,9 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
-import { Input, Button, Select, Avatar, Tooltip, Empty, Badge, Drawer } from 'antd';
+import { Input, Button, Select, Avatar, Tooltip, Empty, Drawer } from 'antd';
 import {
   SendOutlined, RobotOutlined, UserOutlined,
   PlusOutlined, HistoryOutlined, DeleteOutlined,
-  MessageOutlined, CloseOutlined, LeftOutlined,
+  MessageOutlined, LeftOutlined,
 } from '@ant-design/icons';
 
 interface ChatMessage {
@@ -411,8 +411,8 @@ export const ChatPanel: React.FC<ChatPanelProps> = ({ isDark = true }) => {
         }
         .chat-drawer .ant-drawer-content {
           background: ${isDark ? 'rgba(14,14,24,0.97)' : 'rgba(255,255,255,0.97)'} !important;
-          backdrop-filter: blur(24px);
-          -webkit-backdrop-filter: blur(24px);
+          backdrop-filter: blur(var(--blur));
+          -webkit-backdrop-filter: blur(var(--blur));
         }
       `}</style>
     </>

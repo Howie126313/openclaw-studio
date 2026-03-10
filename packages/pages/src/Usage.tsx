@@ -8,7 +8,9 @@ import {
   BarChart, Bar, XAxis, YAxis, CartesianGrid, ResponsiveContainer,
   Tooltip, PieChart, Pie, Cell, AreaChart, Area
 } from 'recharts';
-import { GlassCard, PageSkeleton, usePolling } from '@openclaw-dash/ui';
+import { GlassCard } from '@openclaw-dash/ui/components/GlassCard';
+import { PageSkeleton } from '@openclaw-dash/ui/components/PageSkeleton';
+import { usePolling } from '@openclaw-dash/ui/hooks/usePolling';
 import { getUsage } from '@openclaw-dash/api-client';
 
 const { Title, Text } = Typography;

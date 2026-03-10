@@ -8,13 +8,13 @@
     "packages/*"
   ],
   "scripts": {
-    "dev": "cd server && node api.mjs & cd apps/web && bunx vite --host 0.0.0.0 --port 5180",
-    "dev:web": "cd server && node api.mjs & cd apps/web && bunx vite --host 0.0.0.0 --port 5180",
+    "dev": "cd server && node api.mjs & npm --workspace apps/web exec vite -- --host 0.0.0.0 --port 5180",
+    "dev:web": "cd server && node api.mjs & npm --workspace apps/web exec vite -- --host 0.0.0.0 --port 5180",
     "dev:api": "cd server && node api.mjs",
-    "build": "cd apps/web && bunx vite build",
-    "build:web": "cd apps/web && bunx vite build",
-    "dev:desktop": "cd apps/desktop && bun start",
-    "build:desktop": "cd apps/desktop && electrobun build",
+    "build": "npm --workspace apps/web exec vite build",
+    "build:web": "npm --workspace apps/web exec vite build",
+    "dev:desktop": "npm --workspace apps/desktop run start",
+    "build:desktop": "npm --workspace apps/desktop run build:dev",
     "typecheck": "tsc --noEmit -p tsconfig.check.json"
   },
   "dependencies": {

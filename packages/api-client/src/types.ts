@@ -229,6 +229,27 @@ export interface DashboardInitData {
   metrics: SystemMetrics;
 }
 
+export interface UpdateStatusData {
+  currentVersion?: string;
+  availability?: {
+    available?: boolean;
+    hasRegistryUpdate?: boolean;
+    latestVersion?: string;
+  };
+  channel?: string | {
+    value?: string;
+    label?: string;
+  };
+  update?: {
+    registry?: {
+      currentVersion?: string;
+      latestVersion?: string;
+    };
+    [key: string]: unknown;
+  };
+  error?: string;
+}
+
 // Permissions
 export interface PermissionClient {
   client: string;

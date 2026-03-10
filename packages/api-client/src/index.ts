@@ -7,6 +7,7 @@ export type {
   OpenClawStatus, TokenLogDay, TokenLogWeek,
   TerminalSession, InvokeRequest, InvokeResponse,
   DashboardInitData, PermissionsData, PermissionInfo, PermissionClient,
+  UpdateStatusData,
 } from './types';
 
 // Gateway API

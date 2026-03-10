@@ -32,11 +32,6 @@ function getStoredMode(): ThemeMode {
   return 'system';
 }
 
-function resolve(mode: ThemeMode): ResolvedTheme {
-  if (mode === 'system') return getSystemPreference();
-  return mode;
-}
-
 export const ThemeContext = createContext<ThemeContextValue>({
   mode: 'system',
   resolved: 'dark',

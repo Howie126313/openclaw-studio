@@ -3,9 +3,10 @@
   "private": true,
   "version": "0.1.0",
   "scripts": {
-    "start": "electrobun build && electrobun dev",
-    "build:dev": "electrobun build",
-    "dev": "electrobun dev"
+    "prepare:electrobun": "node ./scripts/prepare-electrobun.mjs",
+    "start": "npm run prepare:electrobun && electrobun build && electrobun dev",
+    "build:dev": "npm run prepare:electrobun && electrobun build",
+    "dev": "npm run prepare:electrobun && electrobun dev"
   },
   "dependencies": {
     "electrobun": "latest"

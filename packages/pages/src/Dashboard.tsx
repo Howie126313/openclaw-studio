@@ -15,7 +15,15 @@ import {
 import {
   AreaChart, Area, XAxis, YAxis, CartesianGrid, ResponsiveContainer, Tooltip as RTooltip,
 } from 'recharts';
-import { GlassCard, HealthRing, MetricGauge, PageSkeleton, usePolling, ModelFormModal, TokenTrendModal, useTheme, ChatPanel } from '@openclaw-dash/ui';
+import { ChatPanel } from '@openclaw-dash/ui/components/ChatPanel';
+import { GlassCard } from '@openclaw-dash/ui/components/GlassCard';
+import { HealthRing } from '@openclaw-dash/ui/components/HealthRing';
+import { MetricGauge } from '@openclaw-dash/ui/components/MetricGauge';
+import { ModelFormModal } from '@openclaw-dash/ui/components/ModelFormModal';
+import { PageSkeleton } from '@openclaw-dash/ui/components/PageSkeleton';
+import { TokenTrendModal } from '@openclaw-dash/ui/components/TokenTrendModal';
+import { usePolling } from '@openclaw-dash/ui/hooks/usePolling';
+import { useTheme } from '@openclaw-dash/ui/theme/ThemeProvider';
 import { getDashboardInit, getSystemMetrics, getHealth, getAgents, getModels, getTokenLog } from '@openclaw-dash/api-client';
 import type { SystemMetrics, HealthData, AgentInfo, TokenLogDay, DashboardInitData } from '@openclaw-dash/api-client';
 
@@ -70,9 +78,24 @@ export const Dashboard: React.FC = () => {
   const [initData, setInitData] = useState<DashboardInitData | null>(null);
   const [initLoading, setInitLoading] = useState(true);
   useEffect(() => {
+    let cancelled = false;
+    const startedAt = performance.now();
     getDashboardInit()
-      .then(d => { setInitData(d); setInitLoading(false); })
-      .catch(() => setInitLoading(false));
+      .then((d) => {
+        if (cancelled) return;
+        const durationMs = Math.round(performance.now() - startedAt);
+        if (import.meta.env.DEV || (window as { __OPENCLAW_ENV?: string }).__OPENCLAW_ENV === 'desktop') {
+          console.info(`[Perf] /api/dashboard-init completed in ${durationMs}ms`);
+        }
+        setInitData(d);
+        setInitLoading(false);
+      })
+      .catch(() => {
+        if (!cancelled) setInitLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   // Subsequent polling after init

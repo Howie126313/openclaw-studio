@@ -4,7 +4,8 @@ import {
   MedicineBoxOutlined, CheckCircleOutlined, WarningOutlined,
   CloseCircleOutlined, ReloadOutlined, CodeOutlined,
 } from '@ant-design/icons';
-import { GlassCard, usePolling } from '@openclaw-dash/ui';
+import { GlassCard } from '@openclaw-dash/ui/components/GlassCard';
+import { usePolling } from '@openclaw-dash/ui/hooks/usePolling';
 import { getDoctor } from '@openclaw-dash/api-client';
 
 const { Title, Text } = Typography;

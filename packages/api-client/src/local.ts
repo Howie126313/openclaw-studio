@@ -8,6 +8,7 @@ import type {
   UsageData, KeyEntry, KeysData, SearchItem,
   OpenClawStatus, TokenLogDay, TokenLogWeek,
   DashboardInitData, PermissionsData, PermissionInfo, PermissionClient,
+  UpdateStatusData,
 } from './types';
 
 const API_BASE = import.meta.env.VITE_API_URL || '';
@@ -26,6 +27,7 @@ export type {
   UsageData, KeyEntry, KeysData, SearchItem,
   OpenClawStatus, TokenLogDay, TokenLogWeek,
   DashboardInitData, PermissionsData, PermissionInfo, PermissionClient,
+  UpdateStatusData,
 };
 
 export const getSystemMetrics = () => fetchAPI<SystemMetrics>('/api/system');
@@ -114,7 +116,7 @@ export const saveConfig = (path: string, value: unknown) =>
   postAPI<{ ok: boolean }>('/api/config', { path, value });
 export const writeFullConfig = (config: object) =>
   postAPI<{ ok: boolean }>('/api/config', { action: 'write', config });
-export const getUpdateStatus = () => fetchAPI<Record<string, unknown>>('/api/update-status');
+export const getUpdateStatus = () => fetchAPI<UpdateStatusData>('/api/update-status');
 export const performUpdate = () => postAPI<{ ok: boolean; oldVersion?: string; newVersion?: string }>('/api/update-perform', {});
 export const getConfigAgents = () => fetchAPI<unknown[]>('/api/config/agents');
 export const getConfigChannels = () => fetchAPI<unknown[]>('/api/config/channels');
